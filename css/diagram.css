@@ -1,0 +1,325 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap");
+@import url("https://fonts.googleapis.com/css?family=Oswald:400,700");
+.training-callout {
+  color: black;
+  border: 1px solid lightgray;
+  border-radius: 10px;
+  width: fit-content;
+  padding: 15px 10px;
+  background-color: white;
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translate(-50%);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", "Oswald", sans-serif;
+}
+
+:root {
+  --white: hsl(0, 100%, 100%); /*#FFFFFF*/
+  --off-white: hsla(0, 0%, 100%, 0.533); /*#FFFFFF88*/
+  --black: hsl(0, 0%, 0%); /*#000000*/
+  --dark-background-2: hsl(0, 0%, 21%); /*#353535*/
+  --dark-background: hsl(228, 7%, 14%); /*#212226*/
+  --background: hsl(206, 45%, 12%); /*#11212D*/
+  --dark-background-111: hsl(0, 0%, 7%); /*#111111*/
+  --dark-background-222: hsl(0, 0%, 13%); /*#222222*/
+  --glassmorphism-background: hsl(257, 43%, 31%);
+  --footerBackground: hsl(216, 100%, 60%);
+  --buttonsBackground: hsl(205, 43%, 16%);
+  --green: hsl(132, 99%, 58%);
+  --circularbg2: hsl(54, 100%, 62%);
+  --section-background: hsl(240, 23%, 11%);
+  --menu-marker-bg-color: hsl(213, 100%, 68%);
+  --menu-marker-bg-color-darker: hsl(213, 46%, 40%);
+  --menu-background-color: hsl(0, 0%, 18%); /*#2e2e2e*/
+  --darkmode-text: hsl(0, 0%, 87%); /*#dedede  #dddddd*/
+  --light-grey: hsl(0, 0%, 47%); /*#787878*/
+  --med-light-grey: hsl(0, 0%, 33%); /*#545454*/
+  --med-grey: hsl(0, 0%, 20%); /*#333*/
+  --dark-grey: hsl(0, 0%, 19%); /*#303030*/
+  --pink: hsl(339, 100%, 62%);
+  --red: hsl(0, 100%, 50%);
+  --light-switch-border: hsl(0, 0%, 93%); /*#eee*/
+  --light-switch-border-dark: hsl(0, 0%, 80%); /*#ccc*/
+  --light-switch-dark: hsl(0, 0%, 47%); /*#777777*/
+  --creative-text-border-color: hsl(228, 19%, 27%); /*#383d52*/
+  --card-hover-background: hsl(234, 24%, 23%); /*#2C2F48*/
+  --radial-background: hsl(212, 14%, 21%); /*#2f363e*/
+  --services-design: hsl(206, 62%, 54%);
+  --services-development: hsl(324, 89%, 64%);
+  --services-search: hsl(120, 70%, 68%);
+  --services-analytics: hsl(51, 75%, 54%);
+  --services-video: hsl(120, 34%, 39%);
+  --services-games: hsl(300, 43%, 51%);
+  --responsive-bar-background: hsl(200, 18%, 46%) /*#607d8b*/;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--buttonsBackground);
+  justify-content: start;
+  align-items: start;
+}
+
+.diagram-editor {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  background-color: #ffffff;
+}
+
+.diagram-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 10px 15px;
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #d5d5d5;
+}
+.diagram-toolbar .toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.diagram-toolbar .toolbar-separator {
+  width: 1px;
+  height: 28px;
+  background-color: #cccccc;
+}
+.diagram-toolbar .tool-button {
+  min-width: 38px;
+  height: 36px;
+  padding: 6px 10px;
+  border: 1px solid #cccccc;
+  border-radius: 5px;
+  background-color: #ffffff;
+  font-size: 17px;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.diagram-toolbar .tool-button:hover {
+  background-color: #e8f0fe;
+}
+.diagram-toolbar .tool-button.active {
+  background-color: #0078d4;
+  border-color: #0078d4;
+  color: #ffffff;
+}
+.diagram-toolbar select {
+  padding: 7px;
+  border: 1px solid #cccccc;
+  border-radius: 5px;
+  background-color: #ffffff;
+}
+
+.diagram-workspace {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.diagram-canvas-container {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+.diagram-canvas-container #drawingCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+  background-color: #ffffff;
+  background-image: linear-gradient(to right, #eeeeee 1px, transparent 1px), linear-gradient(to bottom, #eeeeee 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.diagram-properties {
+  width: 260px;
+  flex-shrink: 0;
+  padding: 18px;
+  background-color: #fafafa;
+  border-left: 1px solid #d5d5d5;
+  overflow-y: auto;
+}
+.diagram-properties h3 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-size: 18px;
+  color: #333333;
+}
+.diagram-properties h4 {
+  margin-bottom: 15px;
+  color: #333333;
+}
+.diagram-properties hr {
+  border: none;
+  border-top: 1px solid #d5d5d5;
+  margin: 20px 0;
+}
+.diagram-properties .property-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+}
+.diagram-properties .property-group label {
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #555555;
+}
+.diagram-properties .property-group input,
+.diagram-properties .property-group select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  background-color: #ffffff;
+  font-size: 14px;
+}
+.diagram-properties .property-group input:disabled,
+.diagram-properties .property-group select:disabled {
+  background-color: #eeeeee;
+  color: #888888;
+}
+
+.diagram-statusbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 15px;
+  background-color: #f1f3f5;
+  border-top: 1px solid #d5d5d5;
+  font-size: 12px;
+  color: #555555;
+}
+
+.diagram-shape {
+  cursor: move;
+}
+.diagram-shape.selected {
+  stroke: #0078d4;
+  stroke-width: 2;
+}
+
+.resize-handle {
+  fill: #ffffff;
+  stroke: #0078d4;
+  stroke-width: 1.5;
+  pointer-events: all;
+}
+.resize-handle[data-resize-handle=nw], .resize-handle[data-resize-handle=se] {
+  cursor: nwse-resize;
+}
+.resize-handle[data-resize-handle=ne], .resize-handle[data-resize-handle=sw] {
+  cursor: nesw-resize;
+}
+.resize-handle[data-resize-handle=n], .resize-handle[data-resize-handle=s] {
+  cursor: ns-resize;
+}
+.resize-handle[data-resize-handle=e], .resize-handle[data-resize-handle=w] {
+  cursor: ew-resize;
+}
+
+.diagram-connection {
+  fill: none;
+  stroke: #444444;
+  stroke-width: 2;
+  cursor: pointer;
+}
+.diagram-connection.selected {
+  stroke: #0078d4;
+  stroke-width: 3;
+}
+
+@media (max-width: 768px) {
+  .diagram-workspace {
+    flex-direction: column;
+  }
+  .diagram-properties {
+    width: 100%;
+    max-height: 240px;
+    border-left: none;
+    border-top: 1px solid #d5d5d5;
+  }
+  .diagram-toolbar {
+    gap: 8px;
+  }
+}
+#drawingCanvas {
+  user-select: none;
+}
+#drawingCanvas .diagram-shape {
+  cursor: move;
+}
+#drawingCanvas .diagram-shape.selected {
+  stroke: #0078d4;
+  stroke-width: 3;
+}
+
+.tool-button:focus-visible {
+  outline: 2px solid #0078d4;
+  outline-offset: 2px;
+}
+
+#connectionLayer [data-connection-id] {
+  cursor: pointer;
+}
+#connectionLayer [data-connection-id]:hover .diagram-connection {
+  stroke: #0078d4;
+  stroke-width: 3;
+}
+#connectionLayer .diagram-connection {
+  fill: none;
+  stroke: #444444;
+  stroke-width: 2;
+  transition: stroke 0.15s ease, stroke-width 0.15s ease;
+}
+#connectionLayer .diagram-connection.selected {
+  stroke: #0078d4;
+  stroke-width: 3;
+}
+
+.diagram-toolbar .tool-button[data-tool=connection].active {
+  background-color: #0078d4;
+  color: #ffffff;
+}
+
+#connectionLayer .connection-label {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  fill: #333333;
+  stroke: #ffffff;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+  user-select: none;
+  pointer-events: none;
+}
+#connectionLayer [data-connection-id]:hover .connection-label {
+  fill: #0078d4;
+}/*# sourceMappingURL=diagram.css.map */

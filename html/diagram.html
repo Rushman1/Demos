@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Diagram Building</title>
+        <link rel='stylesheet' href='../css/diagram.css' />
+    </head>
+
+    <body>
+        <div class="diagram-editor">
+
+            <!-- ================================= -->
+            <!-- TOOLBAR                           -->
+            <!-- ================================= -->
+
+            <div class="diagram-toolbar">
+
+                <div class="toolbar-group">
+
+                    <button type="button" class="tool-button active" data-tool="select" title="Select or Move">
+                        ↖
+                    </button>
+
+                    <button type="button" class="tool-button" data-tool="rectangle" title="Rectangle">
+                        ▭
+                    </button>
+
+                    <button type="button" class="tool-button" data-tool="circle" title="Circle">
+                        ◯
+                    </button>
+
+                    <button type="button" class="tool-button" data-tool="triangle" title="Triangle">
+                        △
+                    </button>
+
+                    <button type="button" class="tool-button" data-tool="connection" title="Create Connection">
+                        ↗
+                    </button>
+
+                </div>
+
+                <div class="toolbar-separator"></div>
+
+                <div class="toolbar-group">
+
+                    <label for="connectionStyle">
+                        Connection:
+                    </label>
+
+                    <select id="connectionStyle">
+
+                        <option value="straight">
+                            Straight
+                        </option>
+
+                        <option value="curved">
+                            Curved
+                        </option>
+
+                        <option value="orthogonal">
+                            Right Angle
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="toolbar-separator"></div>
+
+                <div class="toolbar-group">
+
+                    <button type="button" id="deleteObject" class="tool-button" title="Delete Selected Object">
+                        Delete
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================================= -->
+            <!-- MAIN EDITOR                       -->
+            <!-- ================================= -->
+
+            <div class="diagram-workspace">
+
+                <!-- DRAWING AREA -->
+
+                <div class="diagram-canvas-container">
+
+                    <svg id="drawingCanvas" xmlns="http://www.w3.org/2000/svg">
+
+                        <!-- Connections are rendered here -->
+
+                        <g id="connectionLayer"></g>
+
+                        <!-- Shapes are rendered here -->
+
+                        <g id="shapeLayer"></g>
+
+                        <!-- Selection and resize handles -->
+
+                        <g id="selectionLayer"></g>
+
+                        <g id='previewLayer'></g>
+
+                    </svg>
+
+                </div>
+
+
+                <!-- ================================= -->
+                <!-- PROPERTIES PANEL                  -->
+                <!-- ================================= -->
+
+                <aside class="diagram-properties">
+
+                    <h3>Properties</h3>
+
+                    <div class="property-group">
+
+                        <label for="objectName">
+                            Object Name
+                        </label>
+
+                        <input type="text" id="objectName" placeholder="Select an object" disabled>
+
+                    </div>
+
+                    <div class="property-group">
+
+                        <label for="objectType">
+                            Object Type
+                        </label>
+
+                        <input type="text" id="objectType" readonly>
+
+                    </div>
+
+                    <div class="property-group">
+
+                        <label for="objectX">
+                            X Position
+                        </label>
+
+                        <input type="number" id="objectX" disabled>
+
+                    </div>
+
+                    <div class="property-group">
+
+                        <label for="objectY">
+                            Y Position
+                        </label>
+
+                        <input type="number" id="objectY" disabled>
+
+                    </div>
+
+                    <div class="property-group">
+
+                        <label for="objectWidth">
+                            Width
+                        </label>
+
+                        <input type="number" id="objectWidth" min="20" disabled>
+
+                    </div>
+
+                    <div class="property-group">
+
+                        <label for="objectHeight">
+                            Height
+                        </label>
+
+                        <input type="number" id="objectHeight" min="20" disabled>
+
+                    </div>
+
+                    <hr>
+
+                    <h4>Connections</h4>
+
+                    <div class="property-group">
+
+                        <label for="selectedConnectionStyle">
+                            Line Style
+                        </label>
+                        <div class="property-group">
+                            <label for="connectionLabel">
+                                Connection Label
+                            </label>
+
+                            <input type="text" id="connectionLabel" maxlength="100" placeholder="Enter connection label" disabled>
+                        </div>
+
+                        <div class="property-group">
+                            <label for="connectionArrow">
+                                Arrow Direction
+                            </label>
+
+                            <select id="connectionArrow" disabled>
+                                <option value="none">None</option>
+                                <option value="forward">Forward →</option>
+                                <option value="reverse">Reverse ←</option>
+                                <option value="both">Both ↔</option>
+                            </select>
+                        </div>
+
+                        <select id="selectedConnectionStyle" disabled>
+
+                            <option value="straight">
+                                Straight
+                            </option>
+
+                            <option value="curved">
+                                Curved
+                            </option>
+
+                            <option value="orthogonal">
+                                Right Angle
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+
+            <!-- ================================= -->
+            <!-- STATUS BAR                        -->
+            <!-- ================================= -->
+
+            <div class="diagram-statusbar">
+
+                <span id="currentTool">
+                    Tool: Select
+                </span>
+
+                <span id="selectedObject">
+                    No object selected
+                </span>
+
+            </div>
+
+        </div>
+        <script type='module' src='../scripts/diagram.js'></script>
+    </body>
+
+</html>
